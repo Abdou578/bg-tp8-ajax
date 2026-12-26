@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Exo1 : Flask transmet les données à la template, comme dans le flux des slides 10-12. -->
+<html>
+<head>
+    <title>Contenu de Persons (Exo 1)</title>
+</head>
+<body>
+
+    <h1>Contenu de Persons (Exo 1)</h1>
+
+    <!-- Affichage des données récupérées depuis la base -->
+    <table border="1">
+        <tr>
+            <th>NO</th>
+            <th>Nom</th>
+            <th>Prenom</th>
+            <th>Points</th>
+        </tr>
+
+        {% for personne in data %}
+        <tr>
+            <td>{{ personne[0] }}</td>
+            <td>{{ personne[1] }}</td>
+            <td>{{ personne[2] }}</td>
+            <td>{{ personne[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

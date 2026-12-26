@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Exo6 : actions AJAX et mise à jour du DOM, vu en slides 43-49. -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des personnes</title>
+    <!-- Feuille de style et script du dossier static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body onload="init()">
+
+    <h1>Gestion des personnes</h1>
+
+    <!-- Formulaire d'ajout, sans balise form (envoi en AJAX) -->
+    <div class="form_group">
+        <label for="form_nom">Nom :</label>
+        <input type="text" id="form_nom" class="form_field">
+        <label for="form_prenom">Prénom :</label>
+        <input type="text" id="form_prenom" class="form_field">
+        <label for="form_points">Points :</label>
+        <input type="number" id="form_points" class="form_field" min="0" max="20">
+        <button class="btn_add" onclick="doNewData()">Ajouter</button>
+        <button class="btn-actualiser" onclick="actualiser()">Actualiser</button>
+    </div>
+
+    <!-- Formulaire d'édition affiché après le choix d'une ligne. -->
+    <div id="edit_container" class="form_group" hidden>
+        <label for="edit_id">ID :</label>
+        <input type="text" id="edit_id" class="form_field" readonly>
+        <label for="edit_nom">Nom :</label>
+        <input type="text" id="edit_nom" class="form_field">
+        <label for="edit_prenom">Prénom :</label>
+        <input type="text" id="edit_prenom" class="form_field">
+        <label for="edit_points">Points :</label>
+        <input type="number" id="edit_points" class="form_field" min="0" max="20">
+        <button class="btn_edit" onclick="doEditData()">Edit</button>
+        <button class="btn_cancel" onclick="annulerEdit()">Annuler</button>
+    </div>
+
+    <!-- SPA : JavaScript reçoit les données JSON par AJAX et construit les lignes du tableau ici. -->
+    <table id="table_persons">
+        <thead>
+            <tr><th>N°</th><th>Nom</th><th>Prénom</th><th>Points</th><th>Select</th><th>Edit</th></tr>
+        </thead>
+        <tbody id="persons"></tbody>
+    </table>
+
+    <!-- Résumé du tableau -->
+    <div class="summary">
+        <p id="p1">0 ligne(s)</p>
+        <p id="p2"></p>
+        <p id="p3">Total point(s) = 0</p>
+    </div>
+
+    <!-- Ces actions agissent côté client; Console Tableau affiche les données dans la console du navigateur. -->
+    <div class="buttons">
+        <button class="btn_consol" onclick="consoleTableau()">Console Tableau</button>
+        <button class="btn_del" onclick="deleteRow()">Supprimer</button>
+    </div>
+
+</body>
+</html>

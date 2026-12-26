@@ -1,0 +1,92 @@
+/* Exo5 : présentation du formulaire et du tableau; SPA vue en slides 32-34. */
+
+** Tableau **
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+thead {
+    background-color: #0788b5;
+    color: white;
+}
+
+.col_number,
+.col_chkbox {
+    text-align: center;
+}
+
+.col_text {
+    text-align: left;
+}
+
+** Conteneur du tableau **
+#table_container {
+    font-family: Calibri, sans-serif;
+}
+
+** Résumé **
+.summary {
+    display: flex;
+    align-items: center;
+    gap: 240px;
+    background-color: lightgray;
+    padding: 10px;
+    font-family: Calibri, sans-serif;
+}
+
+.summary p {
+    margin: 0;
+}
+
+#p3 {
+    margin-right: auto;
+}
+
+** Formulaire **
+.form_group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    margin-bottom: 7px;
+    font-family: Calibri, sans-serif;
+}
+
+.form_group label {
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.form_field {
+    width: 100%;
+    height: 30px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+** Bouton Ajouter **
+.btn_add {
+    padding: 0 12px;
+    height: 32px;
+    cursor: pointer;
+    background-color: green;
+    border: none;
+    color: white;
+}
+
+.btn-actualiser {
+    background-color: black;
+    height: 32px;
+    cursor: pointer;
+    border: 0px;
+    color: white;
+    font-weight: bold;
+}
+
